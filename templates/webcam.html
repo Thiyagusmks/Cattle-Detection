@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cattle Breed Detection - Live Webcam</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 60% 30%, rgba(79, 172, 254, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 70%, rgba(0, 242, 254, 0.15) 0%, transparent 50%),
+                        #000;
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            border-radius: 25px;
+            padding: 45px;
+            box-shadow: 0 20px 60px rgba(79, 172, 254, 0.2);
+            margin-bottom: 30px;
+            backdrop-filter: blur(20px);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .webcam-section {
+            text-align: center;
+        }
+
+        .webcam-section h2 {
+            color: #fff;
+            margin-bottom: 30px;
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .info-box {
+            background: rgba(79, 172, 254, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 4px solid #4facfe;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            color: #4facfe;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            margin-top: 12px;
+        }
+
+        .info-box li {
+            margin: 10px 0;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .warning-box {
+            background: rgba(255, 193, 7, 0.1);
+            color: rgba(255, 193, 7, 0.9);
+            padding: 20px;
+            border-radius: 16px;
+            border-left: 4px solid #ffc107;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .warning-box strong {
+            color: #ffc107;
+        }
+
+        .status {
+            padding: 18px 30px;
+            border-radius: 14px;
+            margin: 25px 0;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .status-inactive {
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.6);
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.1);
+            color: #6ee7b7;
+            border: 2px solid #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+
+        .status-icon {
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+
+        .video-container {
+            position: relative;
+            max-width: 100%;
+            width: 900px;
+            margin: 30px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(79, 172, 254, 0.3);
+            background: #000;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(79, 172, 254, 0.3);
+        }
+
+        .video-feed {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.2em;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .video-placeholder .icon {
+            font-size: 5em;
+            margin-bottom: 25px;
+            opacity: 0.4;
+        }
+
+        .controls {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .btn-stop {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.5;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 25px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .spinner {
+            border: 4px solid rgba(79, 172, 254, 0.1);
+            border-top: 4px solid #4facfe;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .video-container {
+                width: 100%;
+                min-height: 350px;
+            }
+
+            .btn {
+                padding: 14px 28px;
+                font-size: 0.95em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📹 Cattle Breed Detection - Live Webcam</h1>
+            <p>Real-time breed detection using your webcam</p>
+        </div>
+
+        <div class="card">
+            <div class="webcam-section">
+                <h2>Live Detection</h2>
+
+                <div class="info-box">
+                    <strong>ℹ️ How to Use:</strong>
+                    <ul>
+                        <li>Click "Start Webcam" to begin live detection</li>
+                        <li>Point your camera at cattle for real-time breed identification</li>
+                        <li>Detections will be shown with bounding boxes and labels</li>
+                        <li>Click "Stop Webcam" when finished</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Browser Permissions:</strong> You may need to grant camera access when prompted by your browser.
+                </div>
+
+                <div id="statusIndicator" class="status status-inactive">
+                    <span class="status-icon">⚫</span>
+                    Webcam Inactive - Click Start to Begin
+                </div>
+
+                <div class="video-container" id="videoContainer">
+                    <div class="video-placeholder" id="placeholder">
+                        <div class="icon">📹</div>
+                        <div>Click "Start Webcam" to begin live detection</div>
+                    </div>
+                    <img id="videoFeed" class="video-feed" style="display: none;" src="" alt="Webcam Feed">
+                </div>
+
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-start" onclick="startWebcam()">
+                        ▶️ Start Webcam
+                    </button>
+                    <form method="POST" action="/stop_webcam" style="display: inline;">
+                        <button type="submit" id="stopBtn" class="btn btn-stop" disabled>
+                            ⏹️ Stop Webcam
+                        </button>
+                    </form>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="/" class="btn btn-back">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const videoFeed = document.getElementById('videoFeed');
+        const placeholder = document.getElementById('placeholder');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const statusIndicator = document.getElementById('statusIndicator');
+
+        let isWebcamActive = false;
+
+        function startWebcam() {
+            videoFeed.src = '/video_feed';
+            videoFeed.style.display = 'block';
+            placeholder.style.display = 'none';
+
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+
+            statusIndicator.className = 'status status-active';
+            statusIndicator.innerHTML = '<span class="status-icon">🟢</span> Webcam Active - Detecting...';
+
+            isWebcamActive = true;
+
+            videoFeed.onerror = function() {
+                if (isWebcamActive) {
+                    console.error('Error loading webcam feed');
+                    stopWebcamUI();
+                    alert('Error: Could not access webcam. Please check your camera permissions and try again.');
+                }
+            };
+        }
+
+        function stopWebcamUI() {
+            videoFeed.style.display = 'none';
+            videoFeed.src = '';
+            placeholder.style.display = 'block';
+
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+
+            statusIndicator.className = 'status status-inactive';
+            statusIndicator.innerHTML = '<span class="status-icon">⚫</span> Webcam Inactive - Click Start to Begin';
+
+            isWebcamActive = false;
+        }
+
+        stopBtn.onclick = function() {
+            stopWebcamUI();
+        };
+
+        window.addEventListener('beforeunload', function() {
+            if (isWebcamActive) {
+                fetch('/stop_webcam', { method: 'POST' });
+            }
+        });
+    </script>
+</body>
+</html>
