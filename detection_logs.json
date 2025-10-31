@@ -1,0 +1,97 @@
+{
+  "total_detections": 11,
+  "breed_counts": {
+    "Amritmahal": 2,
+    "Dangi": 1,
+    "Gir": 1,
+    "Deoni": 4,
+    "Alambadi": 1,
+    "Red_Sindhi": 1,
+    "Vechur": 1
+  },
+  "detection_history": [
+    {
+      "timestamp": "2025-10-24 19:10:44",
+      "breed": "Amritmahal",
+      "confidence": 0.9407185912132263,
+      "processing_time": 734.07
+    },
+    {
+      "timestamp": "2025-10-25 00:06:37",
+      "breed": "Amritmahal",
+      "confidence": 0.9430627226829529,
+      "processing_time": 466.41
+    },
+    {
+      "timestamp": "2025-10-25 00:16:32",
+      "breed": "Dangi",
+      "confidence": 0.897315502166748,
+      "processing_time": 443.94
+    },
+    {
+      "timestamp": "2025-10-25 00:18:17",
+      "breed": "Gir",
+      "confidence": 0.9557027220726013,
+      "processing_time": 125.64
+    },
+    {
+      "timestamp": "2025-10-25 01:23:18",
+      "breed": "Deoni",
+      "confidence": 0.9776759147644043,
+      "processing_time": 507.31
+    },
+    {
+      "timestamp": "2025-10-25 01:23:18",
+      "breed": "Deoni",
+      "confidence": 0.9644173383712769,
+      "processing_time": 507.31
+    },
+    {
+      "timestamp": "2025-10-25 01:23:28",
+      "breed": "Deoni",
+      "confidence": 0.9342582821846008,
+      "processing_time": 88.99
+    },
+    {
+      "timestamp": "2025-10-25 11:52:11",
+      "breed": "Deoni",
+      "confidence": 0.9703284502029419,
+      "processing_time": 1043.91
+    },
+    {
+      "timestamp": "2025-10-25 11:58:26",
+      "breed": "Alambadi",
+      "confidence": 0.9778849482536316,
+      "processing_time": 436.47
+    },
+    {
+      "timestamp": "2025-10-25 11:59:38",
+      "breed": "Red_Sindhi",
+      "confidence": 0.29516345262527466,
+      "processing_time": 111.11
+    },
+    {
+      "timestamp": "2025-10-25 11:59:39",
+      "breed": "Vechur",
+      "confidence": 0.591955840587616,
+      "processing_time": 88.43
+    }
+  ],
+  "daily_stats": {
+    "2025-10-24": 1,
+    "2025-10-25": 10
+  },
+  "processing_times": [
+    734.07,
+    466.41,
+    443.94,
+    125.64,
+    507.31,
+    507.31,
+    88.99,
+    1043.91,
+    436.47,
+    111.11,
+    88.43
+  ]
+}

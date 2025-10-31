@@ -1,0 +1,13 @@
+train: C:\Users\sithu\Desktop\cattless\model\model\runs\detect\train4\weights\best.pt
+val: C:\Users\sithu\Desktop\cattless\model\model\valid
+test: C:\Users\sithu\Desktop\cattless\model\model\test
+
+nc: 35
+names: ['Alambadi', 'Amritmahal', 'Ayrshire', 'Bargur', 'Bhadawari', 'Dangi', 'Deoni', 'Gir', 'Hallikar', 'Hariana', 'Jaffrabadi', 'Jersey', 'Kangayam', 'Kankrej', 'Kasargod', 'Kenkatha', 'Kherigarh', 'Khillari', 'Krishna_Valley', 'Mehsana', 'Murrah', 'Nagori', 'Nagpuri', 'Nili_Ravi', 'Nimari', 'Ongole', 'Pulikulam', 'Rathi', 'Red_Dane', 'Red_Sindhi', 'Sahiwal', 'Surti', 'Tharparkar', 'Umblachery', 'Vechur']
+
+roboflow:
+  workspace: dp-dx1hc
+  project: cattle-breed-wtkzl
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/dp-dx1hc/cattle-breed-wtkzl/dataset/2
